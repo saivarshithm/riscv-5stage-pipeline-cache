@@ -12,15 +12,15 @@ Based on the execution trace of the test program (`tb/imem.hex`):
 
 | Metric | Value | Description / Calculation |
 |---|---|---|
-| **Instructions Executed ($I$)** | **7** | `ADDI` (2), `ADD` (2), `SUB` (1), `AND` (1), `OR` (1) |
-| **Total Cycles to Completion ($C$)** | **11** | Pipeline starts at cycle 1, last instruction retires at cycle 11 |
-| **CPI (Cycles Per Instruction)** | **1.57** | $C / I = 11 / 7 \approx 1.57$ (approaches ~1.0 for large instruction streams) |
-| **Speedup vs. Single-Cycle** | **3.18×** | $T_{\text{single}} / T_{\text{pipe}} = 35\tau / 11\tau \approx 3.18\times$ (theoretical max: 5.0×) |
+| **Instructions Executed (I)** | **7** | `ADDI` (2), `ADD` (2), `SUB` (1), `AND` (1), `OR` (1) |
+| **Total Cycles to Completion (C)** | **11** | Pipeline starts at cycle 1, last instruction retires at cycle 11 |
+| **CPI (Cycles Per Instruction)** | **1.57** | `C / I = 11 / 7 ≈ 1.57` (approaches ~1.0 for large instruction streams) |
+| **Speedup vs. Single-Cycle** | **3.18×** | `T_single / T_pipe = 35τ / 11τ ≈ 3.18×` (theoretical max: 5.0×) |
 
 ### Performance Analysis Highlights
 - **Forwarding Effectiveness**: Data forwarding (EX-EX & MEM-EX) resolves RAW dependencies dynamically with **0 stall cycles**.
 - **Pipeline Latency**: The baseline 4-cycle pipeline fill latency causes initial overhead for short programs, yielding a CPI of 1.57 for 7 instructions.
-- **Speedup Calculation**: A single-cycle processor requires clock cycle duration $T_{\text{single\_clk}} = 5\tau$ (covering all 5 stage delays). Pipelining reduces cycle time to $T_{\text{pipe\_clk}} = \tau$, giving a 3.18× speedup on this workload.
+- **Speedup Calculation**: A single-cycle processor requires clock cycle duration `T_single_clk = 5τ` (covering all 5 stage delays). Pipelining reduces cycle time to `T_pipe_clk = τ`, giving a 3.18× speedup on this workload.
 
 ---
 
