@@ -1,4 +1,4 @@
-﻿# RISC-V 5-Stage Pipeline with Two-Level Cache Hierarchy
+# RISC-V 5-Stage Pipeline with Two-Level Cache Hierarchy
 
 A fully functional **RV32I** integer pipeline processor in pure **Verilog-2001**. Classic 5-stage in-order pipeline with full hazard handling (load-use, branch, cache-miss stalls + EX/MEM forwarding) and a two-level L1/L2 data cache hierarchy backed by a synchronous SRAM.
 
